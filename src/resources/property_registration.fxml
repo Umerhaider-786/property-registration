@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="PropertyController">
+    <children>
+        <!-- Property Registration Form -->
+        <GridPane layoutX="20" layoutY="50" hgap="10" vgap="10">
+
+            <!-- Column 0 -->
+            <TextField fx:id="propertyIdField" promptText="ID" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="propertyTypeComboBox" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+
+            <!-- Column 1 -->
+
+            <Label text="Property Information" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+            <Label text="City" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+            <TextField fx:id="cityField" promptText="City" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+            <Label text="Size" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+            <TextField fx:id="sizeField" promptText="Square Feet" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+
+            <Label text="Number of Bathrooms" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+            <TextField fx:id="bathroomsField" promptText="Number of Bathrooms" GridPane.rowIndex="3" GridPane.columnIndex="3"/>
+
+            <Label text="Number of Bedrooms" GridPane.rowIndex="4" GridPane.columnIndex="2"/>
+            <TextField fx:id="bedroomsField" promptText="Number of Bedrooms" GridPane.rowIndex="4" GridPane.columnIndex="3"/>
+
+            <!-- Column 2 -->
+            <DatePicker fx:id="datePicker" promptText="Available Date" GridPane.rowIndex="1" GridPane.columnIndex="4"/>
+            <CheckBox fx:id="swimmingPoolCheckBox" text="Swimming Pool" GridPane.rowIndex="2" GridPane.columnIndex="4"/>
+            <CheckBox fx:id="garageCheckBox" text="Garage" GridPane.rowIndex="3" GridPane.columnIndex="4"/>
+            <CheckBox fx:id="petAllowedCheckBox" text="Pet Allowed" GridPane.rowIndex="4" GridPane.columnIndex="4"/>
+        </GridPane>
+
+        <!-- Buttons -->
+        <Button fx:id="registerButton" text="Register Property" layoutX="330" layoutY="270" onAction="#handleRegister"/>
+        <Button fx:id="searchButton" text="Search Property" layoutX="480" layoutY="270" onAction="#handleSearch"/>
+
+        <!-- Property Grid -->
+        <TableView fx:id="propertyTableView" layoutX="20" layoutY="330" prefWidth="950" prefHeight="450">
+            <columns>
+                <TableColumn fx:id="propertyIdColumn" text="ID" />
+                <TableColumn fx:id="propertyTypeColumn" text="Property Type" />
+                <TableColumn fx:id="cityColumn" text="City" />
+                <TableColumn fx:id="sizeColumn" text="Square Feet" />
+                <TableColumn fx:id="bathroomsColumn" text="Bathrooms" />
+                <TableColumn fx:id="bedroomsColumn" text="Bedrooms" />
+                <TableColumn fx:id="dateColumn" text="Available Date" />
+                <TableColumn fx:id="swimmingPoolColumn" text="Pool" />
+                <TableColumn fx:id="garageColumn" text="Garage" />
+                <TableColumn fx:id="petAllowedColumn" text="Pet" />
+            </columns>
+        </TableView>
+
+        <!-- Delete Button -->
+        <Button fx:id="deleteButton" text="Delete Property" layoutX="400" layoutY="800" onAction="#handleDelete"/>
+    </children>
+</AnchorPane>
